@@ -105,16 +105,50 @@ BOOL xMBPortSerialInit( UCHAR ucPORT, ULONG ulBaudRate, UCHAR ucDataBits, eMBPar
 	}
 
 	//ULBAUDRATE SETTINGS -------------------------------------------
-	#if (CPU_FRQ_150MHZ)
-	SciaRegs.SCIHBAUD    =0x0001;  // 9600 baud @LSPCLK = 37.5MHz.
-	SciaRegs.SCILBAUD    =0x00E7;
-	#endif
-	#if (CPU_FRQ_100MHZ)
-	SciaRegs.SCIHBAUD    =0x0001;  // 9600 baud @LSPCLK = 20MHz.
-	SciaRegs.SCILBAUD    =0x0044;
-
-
-	#endif
+	switch(ulBaudRate)
+	{
+		case 9600:
+			#if (CPU_FRQ_150MHZ)
+			SciaRegs.SCIHBAUD    =0x0001;  // 9600 baud @LSPCLK = 37.5MHz.
+			SciaRegs.SCILBAUD    =0x00E7;
+			#endif
+			#if (CPU_FRQ_100MHZ)
+			SciaRegs.SCIHBAUD    =0x0001;  // 9600 baud @LSPCLK = 20MHz.
+			SciaRegs.SCILBAUD    =0x0044;
+			#endif
+			break;
+		case 115200:
+			#if (CPU_FRQ_150MHZ)
+			SciaRegs.SCIHBAUD    =0x0000;  // 115200 baud @LSPCLK = 37.5MHz.
+			SciaRegs.SCILBAUD    =0x0014;
+			#endif
+			#if (CPU_FRQ_100MHZ)
+			SciaRegs.SCIHBAUD    =0x0000;  // 115200 baud @LSPCLK = 20MHz.
+			SciaRegs.SCILBAUD    =0x000E;
+			#endif
+			break;
+		case 38400:
+			#if (CPU_FRQ_150MHZ)
+			SciaRegs.SCIHBAUD    =0x0000;  // 38400 baud @LSPCLK = 37.5MHz.
+			SciaRegs.SCILBAUD    =0x003D;
+			#endif
+			#if (CPU_FRQ_100MHZ)
+			SciaRegs.SCIHBAUD    =0x0000;  // 38400 baud @LSPCLK = 20MHz.
+			SciaRegs.SCILBAUD    =0x001A;
+			#endif
+			break;
+		default:
+			// Default to 9600
+			#if (CPU_FRQ_150MHZ)
+			SciaRegs.SCIHBAUD    =0x0001;  // 9600 baud @LSPCLK = 37.5MHz.
+			SciaRegs.SCILBAUD    =0x00E7;
+			#endif
+			#if (CPU_FRQ_100MHZ)
+			SciaRegs.SCIHBAUD    =0x0001;  // 9600 baud @LSPCLK = 20MHz.
+			SciaRegs.SCILBAUD    =0x0044;
+			#endif
+			break;
+	}
 
 	PieCtrlRegs.PIECTRL.bit.ENPIE = 1;   // Enable the PIE block
 	PieCtrlRegs.PIEIER9.bit.INTx1=1;     // PIE Group 9, int1

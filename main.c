@@ -72,7 +72,8 @@ main( void )
 	eMBErrorCode    eStatus;
 
     //eStatus = eMBInit( MB_RTU, 0x0A, 0, 38400, MB_PAR_EVEN );
-    eStatus = eMBInit( MB_RTU, 0x01, 0, 9600, MB_PAR_NONE );
+    //eStatus = eMBInit( MB_RTU, 0x01, 0, 9600, MB_PAR_NONE );
+    eStatus = eMBInit( MB_RTU, 0x01, 0, 115200, MB_PAR_NONE );
 
     // Enable the Modbus Protocol Stack.
     eStatus = eMBEnable();
